@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "spotify-playlist-split"
+version = "0.1.0"
+description = "Split Exportify playlist CSVs into 100-track parts and publish to Spotify"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+dependencies = [
+    "pandas",
+    "pyperclip",
+    "requests",
+    "flask",
+]
+
+[project.optional-dependencies]
+dev = [
+    "ruff",
+    "ipykernel",
+    "python-dotenv",
+]
+
+[project.scripts]
+spotify-split = "spotify_playlist_split.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
